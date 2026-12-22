@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.lifeos" "\0"
-            VALUE "FileDescription", "life_os" "\0"
+            VALUE "CompanyName", "Life OS" "\0"
+            VALUE "FileDescription", "Life OS — Offline-First Personal Operating System" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "life_os" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.lifeos. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Life OS." "\0"
             VALUE "OriginalFilename", "life_os.exe" "\0"
-            VALUE "ProductName", "life_os" "\0"
+            VALUE "ProductName", "Life OS" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

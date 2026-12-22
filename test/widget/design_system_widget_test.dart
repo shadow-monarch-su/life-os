@@ -1,47 +1,72 @@
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:life_os/app/life_os_app.dart';
+import 'package:life_os/core/database/app_database.dart';
 import 'package:life_os/core/design_system/design_system.dart';
+import 'package:life_os/core/providers/core_providers.dart';
 import 'package:material_ui/material_ui.dart';
+
+ProviderScope _buildTestApp(AppDatabase db, {Widget? child}) {
+  return ProviderScope(
+    overrides: [
+      appDatabaseProvider.overrideWith((ref) {
+        ref.onDispose(db.close);
+        return db;
+      }),
+    ],
+    child: child ?? const LifeOsApp(),
+  );
+}
 
 void main() {
   group('Adaptive Navigation & Theme Switching', () {
-    testWidgets('Mobile viewport (<720dp) renders Floating Bottom Bar, not Desktop Rail',
+    testWidgets(
+        'Mobile viewport (<720dp) renders Floating Bottom Bar, not Desktop Rail',
         (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(const ProviderScope(child: LifeOsApp()));
+      final db = AppDatabase(executor: NativeDatabase.memory());
+      await tester.pumpWidget(_buildTestApp(db));
       await tester.pumpAndSettle();
 
       expect(find.byType(LifeOsFloatingBottomBar), findsOneWidget);
       expect(find.byType(LifeOsDesktopNavRail), findsNothing);
       expect(find.byType(AtmosphericMountainBackdrop), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 50));
     });
 
-    testWidgets('Windows desktop viewport (1440x900) renders collapsible Desktop Rail',
+    testWidgets(
+        'Windows desktop viewport (1440x900) renders collapsible Desktop Rail persisted to SQLite',
         (tester) async {
       tester.view.physicalSize = const Size(1440, 900);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(const ProviderScope(child: LifeOsApp()));
+      final db = AppDatabase(executor: NativeDatabase.memory());
+      await tester.pumpWidget(_buildTestApp(db));
       await tester.pumpAndSettle();
 
       expect(find.byType(LifeOsDesktopNavRail), findsOneWidget);
       expect(find.byType(LifeOsFloatingBottomBar), findsNothing);
       expect(find.text('Quick Capture'), findsOneWidget);
 
-      // Collapse rail and verify compact state
       await tester.tap(find.byTooltip('Collapse sidebar'));
       await tester.pumpAndSettle();
       expect(find.text('Quick Capture'), findsNothing);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 50));
     });
 
-    testWidgets('Reduce Transparency disables BackdropFilter cleanly', (tester) async {
+    testWidgets('Reduce Transparency disables BackdropFilter cleanly',
+        (tester) async {
       await tester.pumpWidget(
         MaterialApp(
           theme: LifeOsTheme.dark(reduceTransparency: false),
@@ -72,7 +97,8 @@ void main() {
   });
 
   group('Core Interactive Controls & Accessibility', () {
-    testWidgets('Checkbox, Switch, Segmented Control, and Progress widgets interact cleanly',
+    testWidgets(
+        'Checkbox, Switch, Segmented Control, and Progress widgets interact cleanly',
         (tester) async {
       bool checked = false;
       bool switched = false;
@@ -141,9 +167,11 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
+      final db = AppDatabase(executor: NativeDatabase.memory());
       await tester.pumpWidget(
-        const ProviderScope(
-          child: MediaQuery(
+        _buildTestApp(
+          db,
+          child: const MediaQuery(
             data: MediaQueryData(
               size: Size(390, 844),
               textScaler: TextScaler.linear(2.0),
@@ -156,6 +184,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 50));
     });
   });
 }

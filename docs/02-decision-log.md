@@ -155,3 +155,17 @@
     - `ci.yml` (on PR/push): `dart format --output=none --set-exit-if-changed`, `flutter analyze`, `flutter test`, Drift migration tests, Android debug build check (`ubuntu-latest`), Windows build check (`windows-latest`).
     - `release.yml` (on `v*.*.*` tags): Builds signed Android APK (universal + split-per-abi) on `ubuntu-latest` and Windows portable ZIP + Inno Setup / MSIX installer on `windows-latest`, attaching SHA-256 checksums and changelog notes to GitHub Releases.
 - **Consequences:** Automated, reproducible dual-platform builds from a single public GitHub repository.
+
+---
+
+## ADR-013: Finalized Drift v1 Schema, Pre-Migration `VACUUM INTO` Safety Backups & Shared Offline Services
+
+- **Status:** Accepted (Implemented in Phase 4)
+- **Context:** Phase 4 locks the full relational + day-one Custom Section Builder + shared services SQLite schema before implementing any Phase 5–7 productivity modules, guaranteeing zero destructive upgrades and full restart persistence from day one.
+- **Decision:**
+  - Exported the canonical Drift v1 schema snapshot to `drift_schemas/drift_schema_v1.json` and generated automated migration verification helpers in `test/database/generated_migrations/`.
+  - Configured `AppDatabase` with `PRAGMA foreign_keys = ON`, `PRAGMA journal_mode = WAL`, and `PRAGMA busy_timeout = 5000`.
+  - Enforced automatic pre-migration local safety snapshots via SQLite `VACUUM INTO` (safe under live WAL mode), verified with `PRAGMA integrity_check` and SHA-256 checksums, recorded in `backup_histories` prior to running transactional non-destructive `onUpgrade` steps followed by `PRAGMA foreign_key_check`.
+  - Wired SQLite FTS5 `search_index` (`unicode61 remove_diacritics 2`), global & module-scoped `TagsService` (including atomic duplicate-safe tag merges), `EntityLinkService` (`1:1`, `1:N`, `M:N` cardinality checks), 6-month (180-day) `TrashService` strictly separate from `archived_at` Archives, `ActivityLogService`, offline `NotificationCenterService` (with overnight quiet-hours deferral), persistent `SettingsService`, and append-only `SyncJournalService` with HLC clocks.
+- **Consequences:** Every future Phase 5–8 feature builds on a verified, restart-safe, migration-tested offline SQLite foundation without schema rewrites.
+

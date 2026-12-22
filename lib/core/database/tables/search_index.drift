@@ -1,0 +1,55 @@
+import 'productivity_tables.dart';
+import 'creator_tables.dart';
+import 'custom_section_tables.dart';
+import 'shared_service_tables.dart';
+import 'sync_backup_tables.dart';
+
+-- Offline Global Full-Text Search (SQLite FTS5) across all built-in and custom sections.
+CREATE VIRTUAL TABLE search_index USING fts5(
+  entity_type UNINDEXED,
+  entity_id UNINDEXED,
+  module UNINDEXED,
+  category UNINDEXED,
+  is_archived UNINDEXED,
+  item_date UNINDEXED,
+  title,
+  body,
+  custom_text,
+  tags_text,
+  tokenize = 'unicode61 remove_diacritics 2'
+);
+
+-- Integrity & Performance Indexes
+CREATE UNIQUE INDEX idx_task_instances_template_date_active
+  ON task_instances (template_id, original_due_date)
+  WHERE template_id IS NOT NULL AND deleted_at IS NULL;
+
+CREATE INDEX idx_task_instances_display_date
+  ON task_instances (current_display_date, deleted_at);
+
+CREATE INDEX idx_notes_destination_date
+  ON notes (destination_type, note_date, deleted_at);
+
+CREATE INDEX idx_content_scripts_channel_stage
+  ON content_scripts (channel_id, script_status, video_status, deleted_at);
+
+CREATE INDEX idx_custom_records_section
+  ON custom_records (section_id, deleted_at, archived_at);
+
+CREATE INDEX idx_entity_tags_entity
+  ON entity_tags (entity_type, entity_id);
+
+CREATE INDEX idx_entity_links_source
+  ON entity_links (source_type, source_id, deleted_at);
+
+CREATE INDEX idx_entity_links_target
+  ON entity_links (target_type, target_id, deleted_at);
+
+CREATE INDEX idx_activity_logs_module_time
+  ON activity_logs (module, "action", occurred_at);
+
+CREATE INDEX idx_notifications_status_time
+  ON app_notifications (status, is_read, scheduled_for, deleted_at);
+
+CREATE INDEX idx_sync_journal_pending
+  ON sync_journal_entries (uploaded_at, seq);

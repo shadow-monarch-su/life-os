@@ -4,6 +4,7 @@ analyzer:
   exclude:
     - '**/*.g.dart'
     - '**/*.freezed.dart'
+    - 'test/database/generated_migrations/**'
     - build/**
     - android/**
     - windows/**

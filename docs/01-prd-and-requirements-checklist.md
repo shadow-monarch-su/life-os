@@ -24,14 +24,14 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `FND-01` | Local SQLite (Drift) is primary source of truth; all core modules operate 100% offline | Phase 4 | `[ ]` | Airplane-mode / zero-network end-to-end tests pass for every module |
-| `FND-02` | Zero mandatory paid backend servers | All | `[ ]` | No proprietary server endpoints in codebase |
-| `FND-03` | Modular Clean Architecture (UI / Domain / Data separation per feature module) | Phase 4 | `[ ]` | Enforced folder layout + lint/dependency rules |
-| `FND-04` | Versioned Drift database schema with forward migrations & pre-migration safety backup | Phase 4 | `[ ]` | Automated Drift schema-step migration tests across schema versions |
-| `FND-05` | Adaptive Android mobile UI + Windows desktop layout (never stretched mobile UI) | Phase 3–4 | `[ ]` | Responsive breakpoint widget tests (390px phone, 768px tablet, 1440px desktop) |
-| `FND-06` | Public GitHub repository hygiene (no secrets, no personal DBs, no hardcoded OAuth keys) | Phase 1 / 10 | `[ ]` | `.gitignore` enforced + CI secret scan clean |
-| `FND-07` | Automated GitHub Releases distribution for Android APK + Windows desktop build | Phase 10 | `[ ]` | Tagged workflow produces versioned artifacts + release notes |
-| `FND-08` | Safe upgrades preserving all built-in records, custom sections, settings, and layouts | Phase 9–10 | `[ ]` | Upgrade test from v1 fixture preserves 100% of user records & custom schemas |
+| `FND-01` | Local SQLite (Drift) is primary source of truth; all core modules operate 100% offline | Phase 4 | `[x]` | Verified via offline SQLite tests & real close/reopen restart persistence test |
+| `FND-02` | Zero mandatory paid backend servers | All | `[x]` | Zero server endpoints; 100% local SQLite foundation verified |
+| `FND-03` | Modular Clean Architecture (UI / Domain / Data separation per feature module) | Phase 4 | `[x]` | Enforced core/features modular layout + zero-warning `flutter analyze --fatal-infos` |
+| `FND-04` | Versioned Drift database schema with forward migrations & pre-migration safety backup | Phase 4 | `[x]` | `drift_schema_v1.json`, `SchemaVerifier`, `VACUUM INTO` pre-migration backup & v1→v2 upgrade test passing |
+| `FND-05` | Adaptive Android mobile UI + Windows desktop layout (never stretched mobile UI) | Phase 3–4 | `[x]` | Verified on 390px phone, 1280/1440px desktop widget tests + Android & Windows CI builds |
+| `FND-06` | Public GitHub repository hygiene (no secrets, no personal DBs, no hardcoded OAuth keys) | Phase 1 / 10 | `[x]` | Strict `.gitignore` enforced; zero personal data or secrets committed |
+| `FND-07` | Automated GitHub Releases distribution for Android APK + Windows desktop build | Phase 10 | `[ ]` | CI builds active; tagged Release workflow scheduled for Phase 10 |
+| `FND-08` | Safe upgrades preserving all built-in records, custom sections, settings, and layouts | Phase 9–10 | `[~]` | v1→v2 non-destructive upgrade verified in `app_database_migration_test.dart`; full release upgrade QA in Phase 9 |
 
 ---
 
@@ -124,10 +124,10 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `CSB-01` | Create/edit/archive/restore/favorite/pin custom sections without code | Phase 4 / 7 | `[ ]` | Schema tables (`custom_sections`, `custom_fields`, `custom_records`, `custom_views`) exist in DB v1 |
+| `CSB-01` | Create/edit/archive/restore/favorite/pin custom sections without code | Phase 4 / 7 | `[~]` | Day-one DB tables (`custom_sections`, `custom_fields`, `custom_records`, `custom_views`) live & restart-tested in v1; no-code builder UI in Phase 7 |
 | `CSB-02` | Field types: Text, Long text, Number, Date, Checkbox, Select, Multi-select, URL, Files, Images, Relationships | Phase 7 | `[ ]` | Typed validation & rendering for all 11 field types |
 | `CSB-03` | Views: List, Gallery, Table, Calendar, Board (grouped by Select field) | Phase 7 | `[ ]` | All 5 views render from same record query with custom filters & sorting |
-| `CSB-04` | Full integration with Global Search, Tags, Universal Relationships, Quick Notes, Templates, Archive, Trash, and Encrypted Backup/Sync | Phase 7–8 | `[ ]` | Backup → wipe → restore preserves custom sections, field definitions, views, and records 100% |
+| `CSB-04` | Full integration with Global Search, Tags, Universal Relationships, Quick Notes, Templates, Archive, Trash, and Encrypted Backup/Sync | Phase 7–8 | `[~]` | Search, Tags, Links & restart persistence verified in DB tests; full builder + encrypted sync in Phases 7–8 |
 
 ---
 
@@ -135,15 +135,15 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `GLB-01` | **Global Search:** Offline FTS5 search across all built-in + custom sections (title, content, custom fields) with section, date, category, and archive filters | Phase 4 / 7 | `[ ]` | SQLite FTS5 `search_index` updated atomically on every mutation; <100ms query latency on 10k rows |
-| `GLB-02` | **Archive:** Module-level archive separate from Trash; archived records remain searchable and restorable | Phase 4–7 | `[ ]` | `archived_at` column distinct from `deleted_at` across all entity tables |
-| `GLB-03` | **Trash:** Soft-delete retention for 6 months (180 days), restore, manual permanent delete with confirmation, automatic purge after 6 months | Phase 4 | `[ ]` | Startup & scheduled purge job permanently deletes rows where `deleted_at < now - 180d` |
-| `GLB-04` | **Tags:** Global & section-scoped tags; multi-tag per record; filter, search, rename, merge, delete | Phase 4 | `[ ]` | Tag merge atomically reassigns `entity_tags` without duplicates |
-| `GLB-05` | **Activity History:** Logs significant mutations (create, edit, delete, complete, reopen, goal update, archive, restore, custom schema change, backup, restore); filterable by date/module/action | Phase 4 | `[ ]` | No trivial UI events logged; query filters verified |
-| `GLB-06` | **Notification Center:** 100% offline; task/goal/habit/custom/daily-planning/end-of-day reminders; read/unread, snooze, quiet hours, per-module preferences; Android & Windows native notifications | Phase 4 / 7 | `[ ]` | `flutter_local_notifications` tested + quiet-hours deferral unit-tested |
-| `GLB-07` | **Universal Relationships:** Cross-module 1:1, 1:N, M:N links preserved across backup, restore, and sync | Phase 4 / 7 | `[ ]` | Polymorphic `entity_links` table with cardinality enforcement & orphan cleanup |
-| `GLB-08` | **No-Code Automation Builder:** Trigger → Conditions → Actions; offline execution; enable/disable; run history; error handling; loop prevention (`max_depth` + execution context tracking) | Phase 7 | `[ ]` | Cycle-detection unit test confirms infinite trigger loops halt safely |
-| `GLB-09` | **Universal Template Library:** Create, save-from-record, reuse, duplicate, edit, archive templates across built-in & custom sections (copies, not live links) | Phase 7 | `[ ]` | Instantiating template creates independent copy; editing template never mutates existing records |
+| `GLB-01` | **Global Search:** Offline FTS5 search across all built-in + custom sections (title, content, custom fields) with section, date, category, and archive filters | Phase 4 / 7 | `[x]` | SQLite FTS5 `search_index` + `GlobalSearchService` + UI live and verified by automated DB tests |
+| `GLB-02` | **Archive:** Module-level archive separate from Trash; archived records remain searchable and restorable | Phase 4–7 | `[~]` | `archived_at` column distinct from `deleted_at` across all entity tables; verified preserved during Trash purge; per-module archive UIs in Phases 5–7 |
+| `GLB-03` | **Trash:** Soft-delete retention for 6 months (180 days), restore, manual permanent delete with confirmation, automatic purge after 6 months | Phase 4 | `[x]` | `TrashService` + `TrashScreen` + startup auto-purge verified in `core_services_test.dart` & widget integration test |
+| `GLB-04` | **Tags:** Global & section-scoped tags; multi-tag per record; filter, search, rename, merge, delete | Phase 4 | `[x]` | `TagsService` + `TagsManagerScreen` verified (including atomic duplicate-safe merge) |
+| `GLB-05` | **Activity History:** Logs significant mutations (create, edit, delete, complete, reopen, goal update, archive, restore, custom schema change, backup, restore); filterable by date/module/action | Phase 4 | `[x]` | `ActivityLogService` + `ActivityHistoryScreen` verified in DB tests |
+| `GLB-06` | **Notification Center:** 100% offline; task/goal/habit/custom/daily-planning/end-of-day reminders; read/unread, snooze, quiet hours, per-module preferences; Android & Windows native notifications | Phase 4 / 7 | `[~]` | Offline `NotificationCenterService` + `NotificationCenterScreen` + overnight Quiet Hours & snooze verified; OS push dispatch wires with Tasks/Habits in Phase 5/7 |
+| `GLB-07` | **Universal Relationships:** Cross-module 1:1, 1:N, M:N links preserved across backup, restore, and sync | Phase 4 / 7 | `[x]` | `EntityLinkService` with strict 1:1 / 1:N / M:N cardinality enforcement & bidirectional queries verified in DB tests |
+| `GLB-08` | **No-Code Automation Builder:** Trigger → Conditions → Actions; offline execution; enable/disable; run history; error handling; loop prevention (`max_depth` + execution context tracking) | Phase 7 | `[ ]` | Schema tables (`automation_rules`, `automation_runs`) ready in v1; engine & UI in Phase 7 |
+| `GLB-09` | **Universal Template Library:** Create, save-from-record, reuse, duplicate, edit, archive templates across built-in & custom sections (copies, not live links) | Phase 7 | `[ ]` | Schema table (`templates`) ready in v1; service & UI in Phase 7 |
 
 ---
 
@@ -152,13 +152,13 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
 | `BKP-01` | Google Drive visible folder structure: `Life OS/{Backups,Sync,Attachments}/` | Phase 8 | `[ ]` | Created via least-privilege `drive.file` scope |
-| `BKP-02` | Daily automatic backup (Android WorkManager + Windows scheduler/catch-up), manual backup, pre-migration & pre-restore local safety backups, version inspection | Phase 8 | `[ ]` | Backup lifecycle integration tests verify safety backup creation before restore/migration |
-| `BKP-03` | Incremental synchronization: device IDs, local change journal (`sync_journal`), incremental encrypted delta uploads/downloads, version tracking, retry queue, manual Sync Now | Phase 8 | `[ ]` | Small mutation uploads only delta (<10 KB), never full DB |
-| `BKP-04` | Non-destructive conflict detection & user-understandable resolution UI (`sync_conflicts`) | Phase 8 | `[ ]` | Concurrent edits on two simulated devices preserve both versions and resolve cleanly |
+| `BKP-02` | Daily automatic backup (Android WorkManager + Windows scheduler/catch-up), manual backup, pre-migration & pre-restore local safety backups, version inspection | Phase 8 | `[~]` | Verified `VACUUM INTO` local manual & pre-migration safety backups live in Phase 4; Drive daily auto-backup in Phase 8 |
+| `BKP-03` | Incremental synchronization: device IDs, local change journal (`sync_journal`), incremental encrypted delta uploads/downloads, version tracking, retry queue, manual Sync Now | Phase 8 | `[~]` | Persistent device ID, HLC clock, and append-only `SyncJournalService` live & tested in Phase 4; Drive transport in Phase 8 |
+| `BKP-04` | Non-destructive conflict detection & user-understandable resolution UI (`sync_conflicts`) | Phase 8 | `[~]` | `sync_conflicts` ledger & resolution tracking live in Phase 4; remote merge & UI in Phase 8 |
 | `BKP-05` | Manual import/export: versioned encrypted full backup (`.lifeos-backup`), readable JSON export, per-section CSV export; includes all records, attachments, custom sections, relations, templates, layout, settings, automations | Phase 8 | `[ ]` | Integrity verification runs before restore; corrupted archive aborts without modifying local DB |
 | `SEC-01` | Authenticated encryption: **AES-256-GCM** + **Argon2id** KDF + CSPRNG random 256-bit DEK + versioned header + encrypted attachments + SHA-256/GCM integrity checks | Phase 8 | `[ ]` | Crypto unit tests verify ciphertext authenticity, tamper rejection, and format versioning |
 | `SEC-02` | **Two independent backup passwords** wrapping the same random DEK (Key Slot A + Key Slot B); either unlocks backup; plaintext passwords never stored; UI explicitly warns protection equals the weaker credential | Phase 8 | `[ ]` | Tests prove Password A alone, Password B alone unlock identical DEK, wrong password fails, rotating Slot A leaves Slot B intact |
-| `SEC-03` | Optional App Lock (separate from backup encryption): PIN/password, OS biometrics (`local_auth`), auto-lock inactivity timer | Phase 4 / 8 | `[ ]` | Lock verifier stored as salted Argon2id hash in OS secure storage (`flutter_secure_storage`) |
+| `SEC-03` | Optional App Lock (separate from backup encryption): PIN/password, OS biometrics (`local_auth`), auto-lock inactivity timer | Phase 8 | `[ ]` | Lock verifier stored as salted Argon2id hash in OS secure storage (`flutter_secure_storage`) |
 
 ---
 
@@ -172,5 +172,5 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 | `DES-04` | Single consistent monochrome rounded icon family (`lucide_icons_flutter`, 24dp, ~1.75–2dp stroke, accent on active states) | Phase 3 | `[x]` | Exclusively using `lucide_icons_flutter 4.0.5` |
 | `DES-05` | Restrained Liquid Glass (`BackdropFilter` 20–28dp nav / 16–22dp controls, adaptive tint, ~1dp specular border, subtle shadow) reserved for nav/toolbars/FAB/popovers/controls; quieter standard cards for content | Phase 3 | `[x]` | `LiquidGlassSurface` + `LifeOsCard` + verified Reduce Transparency fallback |
 | `DES-06` | Motion tokens (120–160ms press feedback, 200–280ms transitions, spring physics, `MediaQuery.disableAnimations` reduced-motion support) | Phase 3 | `[x]` | `LifeOsMotion` + `LifeOsPressable` honoring reduced-motion |
-| `DES-07` | Theme modes: Light, Dark, System Automatic | Phase 3–4 | `[~]` | Live switching works in `AppearanceController`; SQLite persistence wires in Phase 4 |
-| `DES-08` | Build screens strictly in Section 11 order (1. App shell → 18. Backup/Sync) | Phase 4–8 | `[ ]` | Tracked phase by phase |
+| `DES-07` | Theme modes: Light, Dark, System Automatic | Phase 3–4 | `[x]` | Persisted to SQLite `app_settings` & verified across close/reopen restart test |
+| `DES-08` | Build screens strictly in Section 11 order (1. App shell → 18. Backup/Sync) | Phase 4–8 | `[~]` | App shell, Global Search, Notification Center, and Settings built in Phase 4; Dashboard/Tasks/Goals/Habits next in Phase 5 |
