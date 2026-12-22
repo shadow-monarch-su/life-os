@@ -100,8 +100,8 @@ class ModuleStagingScreen extends StatelessWidget {
   }
 }
 
-/// Mobile & tablet Modules directory linking live Phase 4 core services and
-/// planned Phase 5–7 modules cleanly.
+/// Mobile & tablet Modules directory linking live Phase 5 productivity modules,
+/// Phase 4 core services, and upcoming Phase 6–7 modules cleanly.
 class ModulesHubScreen extends StatelessWidget {
   const ModulesHubScreen({super.key});
 
@@ -133,7 +133,56 @@ class ModulesHubScreen extends StatelessWidget {
               ),
               const SizedBox(height: LifeOsSpacing.sectionGap),
               Text(
-                'ACTIVE CORE SERVICES (PHASE 4)',
+                'CORE PRODUCTIVITY (LIVE)',
+                style: LifeOsTypography.caption.copyWith(
+                  color: theme.textTertiary,
+                  letterSpacing: 0.6,
+                ),
+              ),
+              const SizedBox(height: LifeOsSpacing.sm),
+              LifeOsCard(
+                child: Column(
+                  children: [
+                    _HubRow(
+                      icon: LucideIcons.home,
+                      title: 'Command Center Dashboard',
+                      subtitle: 'Customizable overview, Today, focus timer',
+                      onTap: () => context.go('/'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.squareCheck,
+                      title: 'Today & Tasks',
+                      subtitle: 'Recurring templates, manual tasks, period stats',
+                      onTap: () => context.go('/tasks'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.target,
+                      title: 'Goals',
+                      subtitle: 'Task, milestone, numeric, and manual progress',
+                      onTap: () => context.go('/goals'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.activity,
+                      title: 'Habits',
+                      subtitle: 'Streaks, rest days, linked recurring task sync',
+                      onTap: () => context.go('/habits'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.fileText,
+                      title: 'Notes & Quick Capture',
+                      subtitle: 'Central filterable notes with routed destinations',
+                      onTap: () => context.go('/notes'),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: LifeOsSpacing.sectionGap),
+              Text(
+                'CORE SERVICES (LIVE)',
                 style: LifeOsTypography.caption.copyWith(
                   color: theme.textTertiary,
                   letterSpacing: 0.6,
@@ -165,7 +214,7 @@ class ModulesHubScreen extends StatelessWidget {
                     ),
                     const Divider(),
                     _HubRow(
-                      icon: LucideIcons.activity,
+                      icon: LucideIcons.history,
                       title: 'Activity History',
                       subtitle: 'Significant mutations & safety backup audit',
                       onTap: () => context.push('/activity'),
@@ -183,6 +232,55 @@ class ModulesHubScreen extends StatelessWidget {
                       title: 'Settings & Storage Health',
                       subtitle: 'Themes, Quiet Hours, local safety backup',
                       onTap: () => context.go('/settings'),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: LifeOsSpacing.sectionGap),
+              Text(
+                'UPCOMING MODULES (PHASES 6–7)',
+                style: LifeOsTypography.caption.copyWith(
+                  color: theme.textTertiary,
+                  letterSpacing: 0.6,
+                ),
+              ),
+              const SizedBox(height: LifeOsSpacing.sm),
+              LifeOsCard(
+                child: Column(
+                  children: [
+                    _HubRow(
+                      icon: LucideIcons.clapperboard,
+                      title: 'Content Studio',
+                      subtitle: 'Phase 6 · Channels, Titles, Scripts, Pipeline',
+                      onTap: () => context.go('/studio'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.sparkles,
+                      title: 'Prompt Library',
+                      subtitle: 'Phase 6 · Prompts, skills, attachments, versions',
+                      onTap: () => context.go('/prompts'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.tv,
+                      title: 'Watchlist',
+                      subtitle: 'Phase 7 · Anime, movies, series, episode progress',
+                      onTap: () => context.go('/watchlist'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.mic,
+                      title: 'Deep Voice Practice',
+                      subtitle: 'Phase 7 · Daily drills, audio recordings, metrics',
+                      onTap: () => context.go('/voice'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.layers,
+                      title: 'Custom Sections',
+                      subtitle: 'Phase 7 · No-code database builder (11 fields)',
+                      onTap: () => context.go('/custom-sections'),
                     ),
                   ],
                 ),

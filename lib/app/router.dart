@@ -8,12 +8,17 @@ import '../core/design_system/design_system.dart';
 import '../core/providers/core_providers.dart';
 import '../core/services/settings/settings_service.dart';
 import '../features/activity/presentation/activity_history_screen.dart';
-import '../features/foundation/presentation/foundation_home_screen.dart';
+import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/foundation/presentation/modules_hub_screen.dart';
+import '../features/goals/presentation/goals_screen.dart';
+import '../features/habits/presentation/habits_screen.dart';
+import '../features/notes/presentation/notes_screen.dart';
+import '../features/notes/presentation/quick_note_sheet.dart';
 import '../features/notifications/presentation/notification_center_screen.dart';
 import '../features/search/presentation/global_search_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/tags/presentation/tags_manager_screen.dart';
+import '../features/tasks/presentation/tasks_screen.dart';
 import '../features/trash/presentation/trash_screen.dart';
 
 /// Typed GoRouter 18 configuration uniting the adaptive Android Floating Glass
@@ -36,55 +41,31 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: FoundationHomeScreen(),
+              child: DashboardScreen(),
             ),
           ),
           GoRoute(
             path: '/tasks',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Today & Tasks',
-                phaseLabel: 'Phase 5 (Core Productivity)',
-                icon: LucideIcons.squareCheck,
-                summary:
-                    'Recurring task templates, on-demand Today generation, non-carryover missed recurring tracking, automatic manual carryover with postponement history, required subtasks, and separate analytics.',
-              ),
+              child: TasksScreen(),
             ),
           ),
           GoRoute(
             path: '/goals',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Goals',
-                phaseLabel: 'Phase 5 (Core Productivity)',
-                icon: LucideIcons.target,
-                summary:
-                    'Dedicated goal tracking supporting task-based, milestone-based, numeric measurable, and manual progress methods.',
-              ),
+              child: GoalsScreen(),
             ),
           ),
           GoRoute(
             path: '/habits',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Habits',
-                phaseLabel: 'Phase 5 (Core Productivity)',
-                icon: LucideIcons.activity,
-                summary:
-                    'Daily/weekly/monthly/yearly habit analytics, streaks, non-breaking rest days, and duplicate-free updates from linked recurring tasks.',
-              ),
+              child: HabitsScreen(),
             ),
           ),
           GoRoute(
             path: '/notes',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Notes',
-                phaseLabel: 'Phase 5 (Core Productivity)',
-                icon: LucideIcons.fileText,
-                summary:
-                    'Global Quick Note capture with destination routing into Scripts, Titles, Prompts, General Notes, and Custom Sections.',
-              ),
+              child: NotesScreen(),
             ),
           ),
           GoRoute(
@@ -331,11 +312,13 @@ class _LifeOsAdaptiveShell extends ConsumerWidget {
             ),
           );
 
-    // Desktop keyboard shortcuts (Ctrl+K Global Search, Ctrl+, Settings)
+    // Desktop keyboard shortcuts (Ctrl+K Search, Ctrl+N Quick Note, Ctrl+, Settings)
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
         const SingleActivator(LogicalKeyboardKey.keyK, control: true): () =>
             context.push('/search'),
+        const SingleActivator(LogicalKeyboardKey.keyN, control: true): () =>
+            showQuickNoteSheet(context),
         const SingleActivator(LogicalKeyboardKey.comma, control: true): () =>
             context.go('/settings'),
       },
@@ -347,6 +330,7 @@ class _LifeOsAdaptiveShell extends ConsumerWidget {
     final theme = context.lifeOs;
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (sheetCtx) => Padding(
         padding: const EdgeInsets.all(16),
@@ -354,56 +338,113 @@ class _LifeOsAdaptiveShell extends ConsumerWidget {
           variant: LiquidGlassVariant.overlay,
           borderRadius: LifeOsRadii.mainCardRadius,
           padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'Quick Actions',
-                style: LifeOsTypography.sectionTitle
-                    .copyWith(color: theme.textPrimary),
-              ),
-              const SizedBox(height: 12),
-              LifeOsSecondaryButton(
-                label: 'Global Search (FTS5)',
-                icon: LucideIcons.search,
-                expanded: true,
-                onPressed: () {
-                  Navigator.of(sheetCtx).pop();
-                  context.push('/search');
-                },
-              ),
-              const SizedBox(height: 8),
-              LifeOsSecondaryButton(
-                label: 'Offline Notifications & Reminders',
-                icon: LucideIcons.bell,
-                expanded: true,
-                onPressed: () {
-                  Navigator.of(sheetCtx).pop();
-                  context.push('/notifications');
-                },
-              ),
-              const SizedBox(height: 8),
-              LifeOsSecondaryButton(
-                label: 'Tags Manager',
-                icon: LucideIcons.tag,
-                expanded: true,
-                onPressed: () {
-                  Navigator.of(sheetCtx).pop();
-                  context.push('/tags');
-                },
-              ),
-              const SizedBox(height: 8),
-              LifeOsSecondaryButton(
-                label: 'Trash (6-Month Retention)',
-                icon: LucideIcons.trash2,
-                expanded: true,
-                onPressed: () {
-                  Navigator.of(sheetCtx).pop();
-                  context.push('/trash');
-                },
-              ),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Quick Actions',
+                  style: LifeOsTypography.sectionTitle
+                      .copyWith(color: theme.textPrimary),
+                ),
+                const SizedBox(height: 12),
+                LifeOsPrimaryButton(
+                  label: 'Quick Note (Route Anywhere)',
+                  icon: LucideIcons.zap,
+                  expanded: true,
+                  onPressed: () {
+                    Navigator.of(sheetCtx).pop();
+                    showQuickNoteSheet(context);
+                  },
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    LifeOsFilterChip(
+                      label: 'Today & Tasks',
+                      leadingIcon: LucideIcons.squareCheck,
+                      selected: location == '/tasks',
+                      onTap: () {
+                        Navigator.of(sheetCtx).pop();
+                        context.go('/tasks');
+                      },
+                    ),
+                    LifeOsFilterChip(
+                      label: 'Goals',
+                      leadingIcon: LucideIcons.target,
+                      selected: location == '/goals',
+                      onTap: () {
+                        Navigator.of(sheetCtx).pop();
+                        context.go('/goals');
+                      },
+                    ),
+                    LifeOsFilterChip(
+                      label: 'Habits',
+                      leadingIcon: LucideIcons.activity,
+                      selected: location == '/habits',
+                      onTap: () {
+                        Navigator.of(sheetCtx).pop();
+                        context.go('/habits');
+                      },
+                    ),
+                    LifeOsFilterChip(
+                      label: 'Central Notes',
+                      leadingIcon: LucideIcons.fileText,
+                      selected: location == '/notes',
+                      onTap: () {
+                        Navigator.of(sheetCtx).pop();
+                        context.go('/notes');
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const Divider(),
+                const SizedBox(height: 8),
+                LifeOsSecondaryButton(
+                  label: 'Global Search (FTS5)',
+                  icon: LucideIcons.search,
+                  expanded: true,
+                  onPressed: () {
+                    Navigator.of(sheetCtx).pop();
+                    context.push('/search');
+                  },
+                ),
+                const SizedBox(height: 8),
+                LifeOsSecondaryButton(
+                  label: 'Offline Notifications & Reminders',
+                  icon: LucideIcons.bell,
+                  expanded: true,
+                  onPressed: () {
+                    Navigator.of(sheetCtx).pop();
+                    context.push('/notifications');
+                  },
+                ),
+                const SizedBox(height: 8),
+                LifeOsSecondaryButton(
+                  label: 'Tags Manager',
+                  icon: LucideIcons.tag,
+                  expanded: true,
+                  onPressed: () {
+                    Navigator.of(sheetCtx).pop();
+                    context.push('/tags');
+                  },
+                ),
+                const SizedBox(height: 8),
+                LifeOsSecondaryButton(
+                  label: 'Trash (6-Month Retention)',
+                  icon: LucideIcons.trash2,
+                  expanded: true,
+                  onPressed: () {
+                    Navigator.of(sheetCtx).pop();
+                    context.push('/trash');
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

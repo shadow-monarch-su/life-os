@@ -30,10 +30,20 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Dashboard shows live SQLite diagnostics
-    expect(find.textContaining('SQLite v1'), findsOneWidget);
+    // Dashboard shows live Command Center hero
+    expect(find.text('Command Center'), findsOneWidget);
 
     // Navigate to Settings via desktop sidebar and switch theme to Dark
+    await tester.scrollUntilVisible(
+      find.text('Settings'),
+      150,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).first,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.tap(find.text('Settings').first);
     await tester.pumpAndSettle();
     expect(find.text('Appearance'), findsOneWidget);
@@ -50,11 +60,26 @@ void main() {
       isTrue,
     );
 
+    Finder settingsScrollable() => find
+        .descendant(
+          of: find.byType(ListView).last,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+
+    // Verify live SQLite v1 diagnostics in Settings
+    await tester.scrollUntilVisible(
+      find.text('Local SQLite & Safety Backup'),
+      200,
+      scrollable: settingsScrollable(),
+    );
+    expect(find.text('v1'), findsOneWidget);
+
     // Open Tags Manager, create a tag, then move it to Trash
     await tester.scrollUntilVisible(
       find.text('Tags Manager'),
-      200,
-      scrollable: find.byType(Scrollable).last,
+      -200,
+      scrollable: settingsScrollable(),
     );
     await tester.tap(find.text('Tags Manager'));
     await tester.pumpAndSettle();
@@ -77,7 +102,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Trash (6-Month Retention)'),
       200,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: settingsScrollable(),
     );
     await tester.tap(find.text('Trash (6-Month Retention)'));
     await tester.pumpAndSettle();

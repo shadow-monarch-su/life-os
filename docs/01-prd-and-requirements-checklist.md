@@ -41,41 +41,41 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `DSH-01` | Displays Today's tasks, daily progress, active goals, habit progress, focus sessions, content production overview, upcoming deadlines, quick notes, important reminders, recent activity | Phase 5 | `[ ]` | All widgets bind live to Drift streams via Riverpod |
-| `DSH-02` | Quick actions: Add task, Create note, Create goal, Add habit, Add content idea, Add title, Start focus session | Phase 5 | `[ ]` | Every quick action opens real creation/session flow (no dead buttons) |
-| `DSH-03` | Fully customizable: add, remove, rearrange, resize supported widgets, hide unused info | Phase 5 | `[ ]` | Layout persisted in `dashboard_widgets` table and survives restart/backup |
-| `DSH-04` | Pin favorite built-in and custom modules to navigation / dashboard | Phase 4–5 | `[ ]` | Pinned modules persist in `navigation_pins` |
-| `DSH-05` | Restore default dashboard layout | Phase 5 | `[ ]` | Single action resets `dashboard_widgets` to default seed safely |
+| `DSH-01` | Displays Today's tasks, daily progress, active goals, habit progress, focus sessions, content production overview, upcoming deadlines, quick notes, important reminders, recent activity | Phase 5–6 | `[~]` | Today, recurring ring, Goals, Habits, Focus timer, Quick Notes, Reminders, and Studio note counts live via Drift streams; full Content Studio & deadline aggregates expand in Phase 6–7 |
+| `DSH-02` | Quick actions: Add task, Create note, Create goal, Add habit, Add content idea, Add title, Start focus session | Phase 5–6 | `[~]` | Global Quick Note (`Ctrl+N` / FAB), Tasks, Goals, Habits, Focus timer live with zero dead buttons; Content Idea / Title quick actions wire in Phase 6 |
+| `DSH-03` | Fully customizable: add, remove, rearrange, resize supported widgets, hide unused info | Phase 5 | `[x]` | Toggle visibility, reorder (`gridOrder`), and resize (`colSpan` 1↔2) live in Customize Dashboard and persisted in `dashboard_widgets` |
+| `DSH-04` | Pin favorite built-in and custom modules to navigation / dashboard | Phase 4–7 | `[~]` | `DashboardRepository.togglePin`/`watchPins` verified in `navigation_pins`; sidebar/hub pin controls expand with Phase 6–7 dynamic sections |
+| `DSH-05` | Restore default dashboard layout | Phase 5 | `[x]` | Single action resets `dashboard_widgets` to factory default seed safely (verified in DB tests) |
 
 #### B. Task Management & Today
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `TSK-01` | Today view starts empty until user opens it, then generates appropriate daily instances on demand | Phase 5 | `[ ]` | Opening Today on date `D` generates missing instances idempotently (`day_activations` table) |
-| `TSK-02` | Supports recurring tasks, manual one-time tasks, due dates, priority, optional subtasks, descriptions, categories, tags, linked habits, linked goals, task history | Phase 5 | `[ ]` | Full CRUD + relational persistence verified by unit & DB tests |
-| `TSK-03` | Reusable recurring task templates generate separate daily instances (`task_instances`) | Phase 5 | `[ ]` | Editing a recurring template never mutates past `task_instances` rows |
-| `TSK-04` | Missed recurring tasks stay incomplete in original day's history, do NOT carry forward, and generate fresh instances per schedule | Phase 5 | `[ ]` | Multi-day clock-advance unit test verifies zero carry-over for recurring tasks |
-| `TSK-05` | Missed manual one-time tasks automatically carry forward until completed, preserving original creation date, original due date, and postponement history (`task_postponements`) | Phase 5 | `[ ]` | Clock-advance test verifies original due period records miss & actual completion period records completion |
-| `TSK-06` | Daily recurring-task progress bar counts ONLY recurring tasks; manual tasks have separate analytics | Phase 5 | `[ ]` | Progress formula unit tests confirm manual tasks never alter recurring % |
-| `TSK-07` | Weekly, monthly, and yearly task analytics without double-counting subtasks or carried-over tasks | Phase 5 / 7 | `[ ]` | Aggregation SQL/domain tests verify exact counts across date boundaries |
-| `TSK-08` | Required subtasks gate parent task completion; simple tasks do not require subtasks | Phase 5 | `[ ]` | Parent cannot complete while any `is_required = 1` subtask is incomplete |
-| `TSK-09` | Focus sessions (Pomodoro / timer linked optionally to tasks/goals) surfaced on Dashboard | Phase 5 | `[ ]` | Offline timer persists `focus_sessions` locally |
+| `TSK-01` | Today view starts empty until user opens it, then generates appropriate daily instances on demand | Phase 5 | `[x]` | Opening Today on date `D` generates missing instances idempotently via `day_activations` (verified in DB + widget tests) |
+| `TSK-02` | Supports recurring tasks, manual one-time tasks, due dates, priority, optional subtasks, descriptions, categories, tags, linked habits, linked goals, task history | Phase 5 | `[x]` | Full CRUD + relational persistence verified in `productivity_modules_test.dart` & `productivity_flow_widget_test.dart` |
+| `TSK-03` | Reusable recurring task templates generate separate daily instances (`task_instances`) | Phase 5 | `[x]` | Editing a recurring template never mutates historical `task_instances` rows (verified in DB tests) |
+| `TSK-04` | Missed recurring tasks stay incomplete in original day's history, do NOT carry forward, and generate fresh instances per schedule | Phase 5 | `[x]` | Multi-day clock-advance DB test verifies zero carry-over for missed recurring tasks |
+| `TSK-05` | Missed manual one-time tasks automatically carry forward until completed, preserving original creation date, original due date, and postponement history (`task_postponements`) | Phase 5 | `[x]` | Clock-advance test verifies original due period records miss & actual completion period records completion |
+| `TSK-06` | Daily recurring-task progress bar counts ONLY recurring tasks; manual tasks have separate analytics | Phase 5 | `[x]` | Domain, DB, and widget flow tests prove manual tasks never alter recurring progress ring |
+| `TSK-07` | Weekly, monthly, and yearly task analytics without double-counting subtasks or carried-over tasks | Phase 5 / 7 | `[x]` | `TaskAnalyticsCalculator` verified across week/month/year rollovers with zero double-counting |
+| `TSK-08` | Required subtasks gate parent task completion; simple tasks do not require subtasks | Phase 5 | `[x]` | `RequiredSubtasksIncompleteException` enforces gating when any `is_required = 1` subtask is incomplete |
+| `TSK-09` | Focus sessions (Pomodoro / timer linked optionally to tasks/goals) surfaced on Dashboard | Phase 5 | `[x]` | Offline Dashboard Focus timer persists `focus_sessions` locally |
 
 #### C. Goals
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `GOL-01` | Supports name, description, start date, target date, priority, category, status, progress, linked tasks, linked habits, milestones, measurements | Phase 5 | `[ ]` | Full CRUD + relation links persisted |
-| `GOL-02` | Four progress methods: (1) Task-based, (2) Milestone-based, (3) Numeric measurable targets, (4) Manual override | Phase 5 | `[ ]` | Domain calculator unit tests cover all 4 methods including edge cases (0 items, target=start) |
-| `GOL-03` | Completing associated tasks/milestones/measurements automatically updates goal progress | Phase 5 | `[ ]` | Reactive recalculation verified via DB stream test |
+| `GOL-01` | Supports name, description, start date, target date, priority, category, status, progress, linked tasks, linked habits, milestones, measurements | Phase 5 | `[x]` | Full CRUD + milestones + measurements + archive/trash persisted locally |
+| `GOL-02` | Four progress methods: (1) Task-based, (2) Milestone-based, (3) Numeric measurable targets, (4) Manual override | Phase 5 | `[x]` | `GoalProgressCalculator` + `GoalRepository` tests cover all 4 methods (ascending/descending numeric, edge cases) |
+| `GOL-03` | Completing associated tasks/milestones/measurements automatically updates goal progress | Phase 5 | `[x]` | Reactive recalculation verified via live Drift `watchTables` streams & DB tests |
 
 #### D. Habits
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `HAB-01` | Habit library, daily tracking, flexible recurrence (daily, weekdays, specific days, N/week), rest days | Phase 5 | `[ ]` | Recurrence & rest-day engine unit-tested (rest days do not break streaks) |
-| `HAB-02` | Weekly, monthly, yearly statistics, completion history, current/longest streaks, progress indicators, habit notes | Phase 5 | `[ ]` | Streak & period stats verified across month/year rollovers |
-| `HAB-03` | Recurring tasks can link to habits; completing a linked task auto-updates habit history without duplicate completions | Phase 5 | `[ ]` | `UNIQUE(habit_id, log_date)` upsert + linked-task sync test confirms zero duplicates |
+| `HAB-01` | Habit library, daily tracking, flexible recurrence (daily, weekdays, specific days, N/week), rest days | Phase 5 | `[x]` | `RecurrenceRule`, `RestDaysConfig`, and non-breaking rest days verified in DB & widget tests |
+| `HAB-02` | Weekly, monthly, yearly statistics, completion history, current/longest streaks, progress indicators, habit notes | Phase 5 | `[x]` | `HabitStatsCalculator` verified across weekly/monthly/yearly periods and streaks |
+| `HAB-03` | Recurring tasks can link to habits; completing a linked task auto-updates habit history without duplicate completions | Phase 5 | `[x]` | `UNIQUE(habit_id, local_date)` upsert + `syncFromLinkedTask` verified duplicate-free |
 
 #### E. Content Studio
 
@@ -91,9 +91,9 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `NOT-01` | Global Quick Note entry accessible from anywhere in the app (FAB / shortcut `Ctrl+N` / quick action) | Phase 5 | `[ ]` | Opens Quick Note sheet from any route |
-| `NOT-02` | Destination selector (Script, Title, Prompt, General Notes, any Custom Section); note appears in BOTH selected destination and central Notes | Phase 5–7 | `[ ]` | Integration test verifies dual visibility via `destination_type` + linked target record |
-| `NOT-03` | Central Notes supports combined multi-filtering (date + category + tags + destination), attachments, relationships, search, and conversion into other records | Phase 5 | `[ ]` | Combined filter query tests + record conversion test |
+| `NOT-01` | Global Quick Note entry accessible from anywhere in the app (FAB / shortcut `Ctrl+N` / quick action) | Phase 5 | `[x]` | `showQuickNoteSheet` wired to FAB/Quick Actions, `Ctrl+N`, Dashboard, and Notes screen |
+| `NOT-02` | Destination selector (Script, Title, Prompt, General Notes, any Custom Section); note appears in BOTH selected destination and central Notes | Phase 5–7 | `[~]` | `destinationType` routing + Central Notes visibility + `watchByDestination` verified; Phase 6–7 destination screens will surface routed notes directly |
+| `NOT-03` | Central Notes supports combined multi-filtering (date + category + tags + destination), attachments, relationships, search, and conversion into other records | Phase 5 | `[x]` | Combined multi-filter queries + Note→Task & Note→Goal conversion with `EntityLink` verified in DB & widget tests |
 
 #### G. Prompt Library
 
@@ -173,4 +173,4 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 | `DES-05` | Restrained Liquid Glass (`BackdropFilter` 20–28dp nav / 16–22dp controls, adaptive tint, ~1dp specular border, subtle shadow) reserved for nav/toolbars/FAB/popovers/controls; quieter standard cards for content | Phase 3 | `[x]` | `LiquidGlassSurface` + `LifeOsCard` + verified Reduce Transparency fallback |
 | `DES-06` | Motion tokens (120–160ms press feedback, 200–280ms transitions, spring physics, `MediaQuery.disableAnimations` reduced-motion support) | Phase 3 | `[x]` | `LifeOsMotion` + `LifeOsPressable` honoring reduced-motion |
 | `DES-07` | Theme modes: Light, Dark, System Automatic | Phase 3–4 | `[x]` | Persisted to SQLite `app_settings` & verified across close/reopen restart test |
-| `DES-08` | Build screens strictly in Section 11 order (1. App shell → 18. Backup/Sync) | Phase 4–8 | `[~]` | App shell, Global Search, Notification Center, and Settings built in Phase 4; Dashboard/Tasks/Goals/Habits next in Phase 5 |
+| `DES-08` | Build screens strictly in Section 11 order (1. App shell → 18. Backup/Sync) | Phase 4–8 | `[~]` | App shell, Global Search, Notification Center, Settings (Phase 4) + Dashboard, Today/Tasks, Goals, Habits, Quick/Central Notes (Phase 5) live; Creator modules next in Phase 6 |
