@@ -8,6 +8,7 @@ import '../core/design_system/design_system.dart';
 import '../core/providers/core_providers.dart';
 import '../core/services/settings/settings_service.dart';
 import '../features/activity/presentation/activity_history_screen.dart';
+import '../features/creator/presentation/content_studio_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/foundation/presentation/modules_hub_screen.dart';
 import '../features/goals/presentation/goals_screen.dart';
@@ -15,6 +16,7 @@ import '../features/habits/presentation/habits_screen.dart';
 import '../features/notes/presentation/notes_screen.dart';
 import '../features/notes/presentation/quick_note_sheet.dart';
 import '../features/notifications/presentation/notification_center_screen.dart';
+import '../features/prompts/presentation/prompt_library_screen.dart';
 import '../features/search/presentation/global_search_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/tags/presentation/tags_manager_screen.dart';
@@ -71,25 +73,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/studio',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Content Studio',
-                phaseLabel: 'Phase 6 (Creator Modules)',
-                icon: LucideIcons.clapperboard,
-                summary:
-                    'Dynamic multi-channel management, Titles gallery/list, Scripts, active Content Library, and configurable production pipeline.',
-              ),
+              child: ContentStudioScreen(),
             ),
           ),
           GoRoute(
             path: '/prompts',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Prompt Library',
-                phaseLabel: 'Phase 6 (Creator Modules)',
-                icon: LucideIcons.sparkles,
-                summary:
-                    'Structured AI prompt & skill library with target platforms (ChatGPT, Gemini, Claude, Universal), attachments, version history, and archive.',
-              ),
+              child: PromptLibraryScreen(),
             ),
           ),
           GoRoute(
@@ -397,6 +387,24 @@ class _LifeOsAdaptiveShell extends ConsumerWidget {
                       onTap: () {
                         Navigator.of(sheetCtx).pop();
                         context.go('/notes');
+                      },
+                    ),
+                    LifeOsFilterChip(
+                      label: 'Content Studio',
+                      leadingIcon: LucideIcons.clapperboard,
+                      selected: location == '/studio',
+                      onTap: () {
+                        Navigator.of(sheetCtx).pop();
+                        context.go('/studio');
+                      },
+                    ),
+                    LifeOsFilterChip(
+                      label: 'Prompt Library',
+                      leadingIcon: LucideIcons.sparkles,
+                      selected: location == '/prompts',
+                      onTap: () {
+                        Navigator.of(sheetCtx).pop();
+                        context.go('/prompts');
                       },
                     ),
                   ],

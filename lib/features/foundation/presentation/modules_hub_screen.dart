@@ -238,7 +238,7 @@ class ModulesHubScreen extends StatelessWidget {
               ),
               const SizedBox(height: LifeOsSpacing.sectionGap),
               Text(
-                'UPCOMING MODULES (PHASES 6–7)',
+                'CREATOR STUDIO (LIVE)',
                 style: LifeOsTypography.caption.copyWith(
                   color: theme.textTertiary,
                   letterSpacing: 0.6,
@@ -251,17 +251,31 @@ class ModulesHubScreen extends StatelessWidget {
                     _HubRow(
                       icon: LucideIcons.clapperboard,
                       title: 'Content Studio',
-                      subtitle: 'Phase 6 · Channels, Titles, Scripts, Pipeline',
+                      subtitle: 'Dynamic channels, Titles, Scripts, Library & Pipeline',
                       onTap: () => context.go('/studio'),
                     ),
                     const Divider(),
                     _HubRow(
                       icon: LucideIcons.sparkles,
                       title: 'Prompt Library',
-                      subtitle: 'Phase 6 · Prompts, skills, attachments, versions',
+                      subtitle: 'AI prompts, skills, attachments & version history',
                       onTap: () => context.go('/prompts'),
                     ),
-                    const Divider(),
+                  ],
+                ),
+              ),
+              const SizedBox(height: LifeOsSpacing.sectionGap),
+              Text(
+                'UPCOMING MODULES (PHASE 7)',
+                style: LifeOsTypography.caption.copyWith(
+                  color: theme.textTertiary,
+                  letterSpacing: 0.6,
+                ),
+              ),
+              const SizedBox(height: LifeOsSpacing.sm),
+              LifeOsCard(
+                child: Column(
+                  children: [
                     _HubRow(
                       icon: LucideIcons.tv,
                       title: 'Watchlist',

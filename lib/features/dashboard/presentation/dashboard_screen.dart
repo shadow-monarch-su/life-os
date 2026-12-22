@@ -11,6 +11,8 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../core/services/settings/settings_service.dart';
 import '../../../core/utils/local_date.dart';
+import '../../creator/creator_providers.dart';
+import '../../creator/data/content_studio_repository.dart';
 import '../../goals/data/goal_repository.dart';
 import '../../habits/data/habit_repository.dart';
 import '../../notes/presentation/quick_note_sheet.dart';
@@ -527,10 +529,30 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       style: LifeOsTypography.cardTitle
                           .copyWith(color: theme.textPrimary),
                     ),
-                    Text(
-                      '${notes.where((n) => n.destinationType == 'script' || n.destinationType == 'title').length} routed script/title notes ready for Phase 6',
-                      style: LifeOsTypography.secondary
-                          .copyWith(color: theme.textSecondary),
+                    Builder(
+                      builder: (context) {
+                        final channels = ref
+                                .watch(activeChannelsProvider)
+                                .asData
+                                ?.value ??
+                            const <Channel>[];
+                        final scripts = ref
+                                .watch(allContentScriptsProvider)
+                                .asData
+                                ?.value ??
+                            const <ContentScriptWithMeta>[];
+                        final inLibrary = scripts
+                            .where((s) => s.isInActiveContentLibrary)
+                            .length;
+                        final published = scripts
+                            .where((s) => s.isVideoPublished)
+                            .length;
+                        return Text(
+                          '${channels.length} channels · $inLibrary ready in Library · $published published',
+                          style: LifeOsTypography.secondary
+                              .copyWith(color: theme.textSecondary),
+                        );
+                      },
                     ),
                   ],
                 ),
