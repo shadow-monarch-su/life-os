@@ -1,0 +1,58 @@
+# Life OS — Strict Public-Repository .gitignore
+# Never commit personal data, local databases, backups, or OAuth/signing secrets.
+
+# Flutter / Dart / Build artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+doc/api/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Android signing & local config
+android/key.properties
+android/local.properties
+android/app/google-services.json
+**/*.jks
+**/*.keystore
+**/*.p12
+
+# Windows / Desktop build outputs
+windows/flutter/ephemeral/
+linux/flutter/ephemeral/
+macos/flutter/ephemeral/
+
+# Secrets, OAuth configs & environment files
+.env
+.env.*
+*.env
+dart_defines*.json
+oauth_client*.json
+client_secret*.json
+secrets/
+
+# Local SQLite databases, backups, sync journals & user attachments
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.lifeos
+*.lifeos-backup
+*.lifeos-delta
+user_data/
+attachments/
+recordings/

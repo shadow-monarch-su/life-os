@@ -1,0 +1,33 @@
+# Life OS
+
+**Life OS** is an offline-first, modular, extensible personal operating system built with **Flutter**, **Dart**, **SQLite (Drift)**, and **Riverpod**, targeting **Android** and **Windows desktop**.
+
+Designed around a multi-channel YouTube creator workflow and full-life personal management, Life OS pairs specialized relational modules with a day-one Custom No-Code Section Builder, an Apple-inspired iOS Liquid Glass design language, and client-side AES-256-GCM + Argon2id encrypted Google Drive backup and incremental sync.
+
+## Project Status
+
+| Phase | Scope | Status |
+|---|---|---|
+| **Phase 1** | Product Discovery & Technical Validation | Complete (Docs ready) |
+| **Phase 2** | System Architecture, Schema, Sync & Security Design | Complete (Docs ready) |
+| **Phase 3** | Design System (Liquid Glass Light/Dark, Tokens, Components) | Pending |
+| **Phase 4** | Core Application Foundation (App Shell, Drift v1, Settings, Search) | Pending |
+| **Phase 5** | Core Productivity Modules (Dashboard, Tasks, Goals, Habits, Notes) | Pending |
+| **Phase 6** | Creator Modules (Channels, Titles, Scripts, Content Library, Prompts) | Pending |
+| **Phase 7** | Advanced Modules (Watchlist, Deep Voice, Custom Sections, Relations, Templates, Automations, Analytics) | Pending |
+| **Phase 8** | Encryption, Two-Password Backup, Google Drive & Incremental Sync | Pending |
+| **Phase 9** | QA, Offline/Migration/Sync/Security/Performance Testing | Pending |
+| **Phase 10** | Release Engineering (Android APK + Windows Installer via GitHub Releases) | Pending |
+
+## Documentation
+
+- [01 — PRD, Feature Spec & Requirements Coverage Checklist](docs/01-prd-and-requirements-checklist.md)
+- [02 — Project Decision Log (ADRs)](docs/02-decision-log.md)
+- [03 — Technical Risk & Blocker Register](docs/03-risk-register.md)
+- [04 — System Architecture, DB Schema, Sync Protocol & Threat Model](docs/04-architecture.md)
+
+## Security & Public Repository Policy
+
+- **Zero personal data** or local databases are stored in this repository.
+- **Zero private credentials** or OAuth secrets are committed; release OAuth configuration is injected at build time via `--dart-define` (or user-provided in Settings for self-builds).
+- **Zero mandatory cloud servers**; all core features operate 100% offline with local SQLite as the source of truth.
