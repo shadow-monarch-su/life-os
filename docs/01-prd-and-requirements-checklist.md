@@ -166,11 +166,11 @@ Status legend: `[ ]` Planned · `[~]` In Progress · `[x]` Implemented & Tested
 
 | ID | Requirement | Phase | Status | Verification Criteria |
 |---|---|---|---|---|
-| `DES-01` | Light tokens (`#F2F2F7`, `#FFFFFF`, `#E5E5EA`, `#1C1C1E`, `#636366`, `#007AFF`) & Dark tokens (`#090B10`, `#191D27`, `#242A37`, `#F5F5F7`, `#AEB4C0`, `#0A84FF`) with identical geometry | Phase 3 | `[ ]` | Theme extension unit tests + side-by-side Light/Dark visual preview |
-| `DES-02` | 4dp spacing grid & exact geometry tokens (20dp margin, 24dp section gap, 16dp card padding, 22/16/12/32dp radii, 50dp button, 44×44dp min touch target, 56dp FAB, 68dp+safe bottom bar) | Phase 3 | `[ ]` | Shared `LifeOsSpacing` / `LifeOsRadii` constants enforced across all components |
-| `DES-03` | Bundled offline **Inter Variable** typography scale (34/22/17/16/14/12 sp) with accessibility text scaling | Phase 3 | `[ ]` | Renders offline at 1.0x, 1.3x, and 2.0x text scale without overflow |
-| `DES-04` | Single consistent monochrome rounded icon family (`lucide_icons_flutter`, 24dp, ~1.75–2dp stroke, accent on active states) | Phase 3 | `[ ]` | Zero mixed icon packs |
-| `DES-05` | Restrained Liquid Glass (`BackdropFilter` 20–28dp nav / 16–22dp controls, adaptive tint, ~1dp specular border, subtle shadow) reserved for nav/toolbars/FAB/popovers/controls; quieter standard cards for content | Phase 3 | `[ ]` | Visual review + frame-time check ensuring no stacked blur traps |
-| `DES-06` | Motion tokens (120–160ms press feedback, 200–280ms transitions, spring physics, `MediaQuery.disableAnimations` reduced-motion support) | Phase 3 | `[ ]` | Reduced-motion mode collapses transition curves cleanly |
-| `DES-07` | Theme modes: Light, Dark, System Automatic | Phase 3–4 | `[ ]` | Live switching without restart |
+| `DES-01` | Light tokens (`#F2F2F7`, `#FFFFFF`, `#E5E5EA`, `#1C1C1E`, `#636366`, `#007AFF`) & Dark tokens (`#090B10`, `#191D27`, `#242A37`, `#F5F5F7`, `#AEB4C0`, `#0A84FF`) with identical geometry | Phase 3 | `[x]` | Verified in `test/unit/design_system_test.dart` + interactive Light/Dark preview |
+| `DES-02` | 4dp spacing grid & exact geometry tokens (20dp margin, 24dp section gap, 16dp card padding, 22/16/12/32dp radii, 50dp button, 44×44dp min touch target, 56dp FAB, 68dp+safe bottom bar) | Phase 3 | `[x]` | Enforced via `LifeOsSpacing` & `LifeOsRadii` + unit tests passing |
+| `DES-03` | Bundled offline **Inter Variable** typography scale (34/22/17/16/14/12 sp) with accessibility text scaling | Phase 3 | `[x]` | Bundled `assets/fonts/Inter-Variable.ttf`; verified 2.0x text scaling with zero overflow |
+| `DES-04` | Single consistent monochrome rounded icon family (`lucide_icons_flutter`, 24dp, ~1.75–2dp stroke, accent on active states) | Phase 3 | `[x]` | Exclusively using `lucide_icons_flutter 4.0.5` |
+| `DES-05` | Restrained Liquid Glass (`BackdropFilter` 20–28dp nav / 16–22dp controls, adaptive tint, ~1dp specular border, subtle shadow) reserved for nav/toolbars/FAB/popovers/controls; quieter standard cards for content | Phase 3 | `[x]` | `LiquidGlassSurface` + `LifeOsCard` + verified Reduce Transparency fallback |
+| `DES-06` | Motion tokens (120–160ms press feedback, 200–280ms transitions, spring physics, `MediaQuery.disableAnimations` reduced-motion support) | Phase 3 | `[x]` | `LifeOsMotion` + `LifeOsPressable` honoring reduced-motion |
+| `DES-07` | Theme modes: Light, Dark, System Automatic | Phase 3–4 | `[~]` | Live switching works in `AppearanceController`; SQLite persistence wires in Phase 4 |
 | `DES-08` | Build screens strictly in Section 11 order (1. App shell → 18. Backup/Sync) | Phase 4–8 | `[ ]` | Tracked phase by phase |

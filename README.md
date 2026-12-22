@@ -8,10 +8,10 @@ Designed around a multi-channel YouTube creator workflow and full-life personal 
 
 | Phase | Scope | Status |
 |---|---|---|
-| **Phase 1** | Product Discovery & Technical Validation | Complete (Docs ready) |
-| **Phase 2** | System Architecture, Schema, Sync & Security Design | Complete (Docs ready) |
-| **Phase 3** | Design System (Liquid Glass Light/Dark, Tokens, Components) | Pending |
-| **Phase 4** | Core Application Foundation (App Shell, Drift v1, Settings, Search) | Pending |
+| **Phase 1** | Product Discovery & Technical Validation | Complete |
+| **Phase 2** | System Architecture, Schema, Sync & Security Design | Complete |
+| **Phase 3** | Design System (Liquid Glass Light/Dark, Tokens, Components) | Complete (Verified) |
+| **Phase 4** | Core Application Foundation (App Shell, Drift v1, Settings, Search) | Next |
 | **Phase 5** | Core Productivity Modules (Dashboard, Tasks, Goals, Habits, Notes) | Pending |
 | **Phase 6** | Creator Modules (Channels, Titles, Scripts, Content Library, Prompts) | Pending |
 | **Phase 7** | Advanced Modules (Watchlist, Deep Voice, Custom Sections, Relations, Templates, Automations, Analytics) | Pending |
@@ -25,6 +25,7 @@ Designed around a multi-channel YouTube creator workflow and full-life personal 
 - [02 — Project Decision Log (ADRs)](docs/02-decision-log.md)
 - [03 — Technical Risk & Blocker Register](docs/03-risk-register.md)
 - [04 — System Architecture, DB Schema, Sync Protocol & Threat Model](docs/04-architecture.md)
+- [05 — Design System Specification & Responsive Rules](docs/05-design-system-spec.md)
 
 ## Security & Public Repository Policy
 
