@@ -53,6 +53,6 @@ secrets/
 *.lifeos
 *.lifeos-backup
 *.lifeos-delta
-user_data/
-attachments/
-recordings/
+/user_data/
+/attachments/
+/recordings/

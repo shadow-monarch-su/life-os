@@ -4,104 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design_system/design_system.dart';
 
-/// Honest Phase-gated staging view for upcoming Phase 5–7 modules whose SQLite
-/// schema is finalized in v1 but whose domain workflows are intentionally not
-/// started until Phase 4 core foundation is signed off.
-class ModuleStagingScreen extends StatelessWidget {
-  const ModuleStagingScreen({
-    super.key,
-    required this.title,
-    required this.phaseLabel,
-    required this.summary,
-    required this.icon,
-  });
-
-  final String title;
-  final String phaseLabel;
-  final String summary;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = context.lifeOs;
-    final layout = LifeOsLayoutClass.fromWidth(MediaQuery.sizeOf(context).width);
-    final bottomReserve = layout.usesSidebarNavigation ? 32.0 : 120.0;
-
-    return SafeArea(
-      bottom: false,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: LifeOsSpacing.desktopMaxContentWidth,
-          ),
-          child: ListView(
-            padding: EdgeInsets.fromLTRB(
-              LifeOsSpacing.screenMargin,
-              16,
-              LifeOsSpacing.screenMargin,
-              bottomReserve,
-            ),
-            children: [
-              Text(
-                title,
-                style: LifeOsTypography.largeTitle
-                    .copyWith(color: theme.textPrimary),
-              ),
-              const SizedBox(height: LifeOsSpacing.sectionGap),
-              LifeOsCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: theme.accentSoft,
-                            borderRadius: LifeOsRadii.smallControlRadius,
-                          ),
-                          child: Icon(icon, color: theme.accent),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Scheduled for $phaseLabel',
-                                style: LifeOsTypography.cardTitle
-                                    .copyWith(color: theme.textPrimary),
-                              ),
-                              Text(
-                                'Local SQLite v1 schema & sync tables are already finalized.',
-                                style: LifeOsTypography.caption
-                                    .copyWith(color: theme.emerald),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: LifeOsSpacing.md),
-                    Text(
-                      summary,
-                      style: LifeOsTypography.body
-                          .copyWith(color: theme.textSecondary),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Mobile & tablet Modules directory linking live Phase 5 productivity modules,
-/// Phase 4 core services, and upcoming Phase 6–7 modules cleanly.
+/// Mobile & tablet Modules directory linking every live Life OS module and
+/// offline core service cleanly.
 class ModulesHubScreen extends StatelessWidget {
   const ModulesHubScreen({super.key});
 
@@ -266,7 +170,7 @@ class ModulesHubScreen extends StatelessWidget {
               ),
               const SizedBox(height: LifeOsSpacing.sectionGap),
               Text(
-                'UPCOMING MODULES (PHASE 7)',
+                'PERSONAL & BUILDER (LIVE)',
                 style: LifeOsTypography.caption.copyWith(
                   color: theme.textTertiary,
                   letterSpacing: 0.6,
@@ -279,22 +183,43 @@ class ModulesHubScreen extends StatelessWidget {
                     _HubRow(
                       icon: LucideIcons.tv,
                       title: 'Watchlist',
-                      subtitle: 'Phase 7 · Anime, movies, series, episode progress',
+                      subtitle: 'Anime, movies, series, custom categories & archive',
                       onTap: () => context.go('/watchlist'),
                     ),
                     const Divider(),
                     _HubRow(
                       icon: LucideIcons.mic,
                       title: 'Deep Voice Practice',
-                      subtitle: 'Phase 7 · Daily drills, audio recordings, metrics',
+                      subtitle: 'Daily drills, period bars & separate vocal metrics',
                       onTap: () => context.go('/voice'),
                     ),
                     const Divider(),
                     _HubRow(
                       icon: LucideIcons.layers,
                       title: 'Custom Sections',
-                      subtitle: 'Phase 7 · No-code database builder (11 fields)',
+                      subtitle: 'No-code database builder (11 fields, 5 views)',
                       onTap: () => context.go('/custom-sections'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.layoutTemplate,
+                      title: 'Template Library',
+                      subtitle: 'Reusable cross-module blueprints (copy on apply)',
+                      onTap: () => context.push('/templates'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.workflow,
+                      title: 'Offline Automations',
+                      subtitle: 'Trigger → Conditions → Actions with loop guard',
+                      onTap: () => context.push('/automations'),
+                    ),
+                    const Divider(),
+                    _HubRow(
+                      icon: LucideIcons.chartColumnIncreasing,
+                      title: 'Unified Analytics & Links',
+                      subtitle: 'Cross-module metrics & universal relationships',
+                      onTap: () => context.push('/analytics'),
                     ),
                   ],
                 ),

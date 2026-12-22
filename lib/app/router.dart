@@ -8,7 +8,10 @@ import '../core/design_system/design_system.dart';
 import '../core/providers/core_providers.dart';
 import '../core/services/settings/settings_service.dart';
 import '../features/activity/presentation/activity_history_screen.dart';
+import '../features/analytics/presentation/analytics_screen.dart';
+import '../features/automations/presentation/automations_screen.dart';
 import '../features/creator/presentation/content_studio_screen.dart';
+import '../features/custom_sections/presentation/custom_sections_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/foundation/presentation/modules_hub_screen.dart';
 import '../features/goals/presentation/goals_screen.dart';
@@ -21,7 +24,10 @@ import '../features/search/presentation/global_search_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/tags/presentation/tags_manager_screen.dart';
 import '../features/tasks/presentation/tasks_screen.dart';
+import '../features/templates/presentation/templates_screen.dart';
 import '../features/trash/presentation/trash_screen.dart';
+import '../features/voice/presentation/voice_screen.dart';
+import '../features/watchlist/presentation/watchlist_screen.dart';
 
 /// Typed GoRouter 18 configuration uniting the adaptive Android Floating Glass
 /// Bottom Bar and Windows Collapsible Glass Sidebar with full deep-link routes.
@@ -85,37 +91,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/watchlist',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Watchlist',
-                phaseLabel: 'Phase 7 (Advanced Modules)',
-                icon: LucideIcons.tv,
-                summary:
-                    'Anime, movies, web series, K-dramas, websites, and custom categories with episode/season progress and archive.',
-              ),
+              child: WatchlistScreen(),
             ),
           ),
           GoRoute(
             path: '/voice',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Deep Voice Practice',
-                phaseLabel: 'Phase 7 (Advanced Modules)',
-                icon: LucideIcons.mic,
-                summary:
-                    'Daily recurring vocal drills, period progress bars, local recordings, and separate measurable improvement tracking.',
-              ),
+              child: VoiceScreen(),
             ),
           ),
           GoRoute(
             path: '/custom-sections',
             pageBuilder: (context, state) => const NoTransitionPage(
-              child: ModuleStagingScreen(
-                title: 'Custom Sections',
-                phaseLabel: 'Phase 7 (Advanced Modules)',
-                icon: LucideIcons.layers,
-                summary:
-                    'No-code custom database builder supporting 11 field types and List, Gallery, Table, Calendar, and Board views — backed by v1 schema tables already live today.',
-              ),
+              child: CustomSectionsScreen(),
             ),
           ),
           GoRoute(
@@ -157,6 +145,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         path: '/trash',
         builder: (context, state) => const TrashScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/templates',
+        builder: (context, state) => const TemplatesScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/automations',
+        builder: (context, state) => const AutomationsScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/analytics',
+        builder: (context, state) => const AnalyticsScreen(),
       ),
     ],
   );
