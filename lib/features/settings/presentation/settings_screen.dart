@@ -293,6 +293,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       subtitle: 'Cross-module metrics & entity link graph',
                       onTap: () => context.push('/analytics'),
                     ),
+                    const Divider(),
+                    _SettingsNavRow(
+                      icon: LucideIcons.shieldCheck,
+                      title: 'Backup, Sync & Security',
+                      subtitle: 'AES-256-GCM dual-password backups, Drive sync & App Lock',
+                      onTap: () => context.push('/backup-sync'),
+                    ),
                   ],
                 ),
               ),

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/design_system/design_system.dart';
 import '../core/providers/core_providers.dart';
 import '../core/services/settings/settings_service.dart';
+import '../features/backup/presentation/app_lock_gate.dart';
 import 'router.dart';
 
 /// Root Life OS application widget backed by Drift SQLite, Riverpod 3.5,
@@ -29,6 +30,9 @@ class LifeOsApp extends ConsumerWidget {
       ),
       darkTheme: LifeOsTheme.dark(
         reduceTransparency: settings.reduceTransparency,
+      ),
+      builder: (context, child) => AppLockGate(
+        child: child ?? const SizedBox.shrink(),
       ),
       routerConfig: router,
     );

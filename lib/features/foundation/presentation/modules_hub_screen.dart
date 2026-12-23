@@ -132,6 +132,13 @@ class ModulesHubScreen extends StatelessWidget {
                     ),
                     const Divider(),
                     _HubRow(
+                      icon: LucideIcons.shieldCheck,
+                      title: 'Backup, Sync & Security',
+                      subtitle: 'AES-256-GCM backups, Drive sync & App Lock',
+                      onTap: () => context.push('/backup-sync'),
+                    ),
+                    const Divider(),
+                    _HubRow(
                       icon: LucideIcons.settings,
                       title: 'Settings & Storage Health',
                       subtitle: 'Themes, Quiet Hours, local safety backup',

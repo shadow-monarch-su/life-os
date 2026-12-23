@@ -13,11 +13,11 @@ Designed around a multi-channel YouTube creator workflow and full-life personal 
 | **Phase 3** | Design System (Liquid Glass Light/Dark, Tokens, Components) | Complete (Verified) |
 | **Phase 4** | Core Application Foundation (App Shell, Drift v1, Settings, Search) | Complete (Verified) |
 | **Phase 5** | Core Productivity Modules (Dashboard, Tasks, Goals, Habits, Notes) | Complete (Verified) |
-| **Phase 6** | Creator Modules (Channels, Titles, Scripts, Content Library, Prompts) | Next |
-| **Phase 7** | Advanced Modules (Watchlist, Deep Voice, Custom Sections, Relations, Templates, Automations, Analytics) | Pending |
-| **Phase 8** | Encryption, Two-Password Backup, Google Drive & Incremental Sync | Pending |
-| **Phase 9** | QA, Offline/Migration/Sync/Security/Performance Testing | Pending |
-| **Phase 10** | Release Engineering (Android APK + Windows Installer via GitHub Releases) | Pending |
+| **Phase 6** | Creator Modules (Channels, Titles, Scripts, Content Library, Prompts) | Complete (Verified) |
+| **Phase 7** | Advanced Modules (Watchlist, Deep Voice, Custom Sections, Relations, Templates, Automations, Analytics) | Complete (Verified) |
+| **Phase 8** | Encryption, Two-Password Backup, Google Drive & Incremental Sync, App Lock | Complete (Verified) |
+| **Phase 9** | QA, Offline/Migration/Sync/Security/Performance Testing | Complete (Verified) |
+| **Phase 10** | Release Engineering (Android APK + Windows Installer via GitHub Releases) | Complete (Verified) |
 
 ## Documentation
 
@@ -27,6 +27,8 @@ Designed around a multi-channel YouTube creator workflow and full-life personal 
 - [04 — System Architecture, DB Schema, Sync Protocol & Threat Model](docs/04-architecture.md)
 - [05 — Design System Specification & Responsive Rules](docs/05-design-system-spec.md)
 - [06 — Database & Migration Engineering Guide](docs/06-database-and-migration-guide.md)
+- [07 — User Guide & Disaster Recovery Playbook](docs/07-user-and-disaster-recovery-guide.md)
+- [08 — QA, Security & Performance Audit Report](docs/08-qa-and-security-audit-report.md)
 
 ## Security & Public Repository Policy
 

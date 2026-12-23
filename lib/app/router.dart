@@ -10,6 +10,7 @@ import '../core/services/settings/settings_service.dart';
 import '../features/activity/presentation/activity_history_screen.dart';
 import '../features/analytics/presentation/analytics_screen.dart';
 import '../features/automations/presentation/automations_screen.dart';
+import '../features/backup/presentation/backup_sync_screen.dart';
 import '../features/creator/presentation/content_studio_screen.dart';
 import '../features/custom_sections/presentation/custom_sections_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
@@ -160,6 +161,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: rootNavigatorKey,
         path: '/analytics',
         builder: (context, state) => const AnalyticsScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/backup-sync',
+        builder: (context, state) => const BackupSyncScreen(),
       ),
     ],
   );
